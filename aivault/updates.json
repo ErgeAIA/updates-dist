@@ -1,19 +1,19 @@
 {
-  "version": "0.7.4",
-  "notes": "### 新增\n\n- **搜索历史**：搜过的关键词会记住，点击搜索框可从下拉里重选，也能逐条删除。\n- **下载目录一键打开**：下载页「下载到」与「已下载」的目录标题后可点文件夹图标，直接用系统文件管理器打开目录。\n- **模型下载改为下载队列**：下载中可继续添加新模型，任务按顺序自动排队执行；下载页顶部显示队列与当前任务进度条，可暂停、继续或移除；关闭窗口与重启后队列保留，重启后需手动继续（不会自动联网）。\n- **卡片备注悬停按 Markdown 显示**：备注里的标题、列表、表格与代码块正常排版，不再显示源码。\n\n### 修复\n\n- **同步状态卡不再被长 Agent 名撑破**：卡片按列宽截断名称，不再溢出压住邻居。\n- **同步失败不再显示为已启用**：「已生效」统计不再出现 1/0，失败与成功分开计数。\n\n### 变更\n\n- **关窗提示覆盖排队任务**：有下载中或排队中的任务时，关闭窗口先询问并显示「N 个下载中 · M 个排队中」；「暂停并退出」会暂停全部任务。\n- **发现技能页顶部重组**：批量动作回到「已添加的仓库」行；搜索与标签同一行、放不下的标签收进「…」；仓库行低频动作收进「⋯」并给删除加确认；「添加仓库」改为单入口弹层（单个地址 / 批量粘贴）。\n- **列表页工具栏固定而非吸顶**：技能管理筛选行、发现技能节带移出滚动区；页面不再用分隔线，改由间距区分。\n- **同步状态改用图标 + 短结果词**：去掉无用的同步时间与重复的「已链接 / 未启用」标识，Agent 图标放大。\n- **关于页简介更新**：补本地引擎（llama.cpp / NInfer / PolyStrata）与模型管理能力。",
-  "pub_date": "2026-11-19T06:28:45.392Z",
+  "version": "0.7.5",
+  "notes": "### 新增\n\n- **「发现技能」新增 SkillHub 标签**：面向国内用户的技能社区，可搜索、按场景分类筛选、查看 SKILL.md 正文与文件清单，一键安装（逐文件 sha256 校验）。装好的技能也能检查更新并原地升级。\n- **技能包可批量管理**：管理技能包弹窗左列新增「批量管理」，勾选多个包后可一次导出到同一文件夹，或批量删除（只删除分组，包内技能不会被卸载）。\n\n### 性能与修复\n\n- **技能更新检查提速并重做判定**：改用 Git 目录 tree SHA 比对（每次检查只取约 20 KB 的版本标识，不再下载整仓压缩包），100+ 技能场景从分钟级降到秒级；修复「更新角标只亮一次」的问题——没点更新时角标会持续保留。\n\n### 交互调整\n\n- **SkillHub 市场页**：搜索框后接「分类」与「排序」两个下拉；搜索框留空点搜索即看热门；滚到底自动加载下一页，底部显示已加载/总数。\n- **SkillHub 详情页直接读正文**：安装前可在详情里看到渲染后的 SKILL.md（标题、列表、代码块、表格），文件清单收进默认折叠的手风琴，不再一屏铺开几十个文件名。\n- **应用技能包不再弹窗确认**：点技能包直接应用，右上角 Toast 提示结果（连续点多个只保留最新一条，不叠加遮挡）。\n- **有待更新时也能单独重新检测**：技能页主按钮在有更新时会变成「全部更新」，此前想只查一次远端就无处可点；现在它旁边多了一个「重新检测」，只查不更新。\n- **「从地址安装技能」支持 SkillHub**：可粘贴 `skillhub.cn/skills/…`、`npx skillhub add …`，或直接粘贴技能页给的整段安装说明（只取其中的 `@发布者/技能名` 坐标，不执行任何命令）；安装按钮移到地址栏右侧，去掉底部「取消」。\n- **需保存的文本框**（技能包名、重命名等）改为内置 ❌ 清空 / ✅ 保存（点击框才显示），去掉框外「+」「取消」按钮；弹窗关闭统一用右上角 X。搜索框继续内置 ❌ 清除。",
+  "pub_date": "2026-11-25T15:14:42.952Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWcrb3hUQ3pCaUZKd3BxZDNqeEFreWl6YjUvSExvYUdhWXVBOXJoZHJtZDI3RnVvM05KTHoyQzIyeWFMelVXYUtaVCtsOG5FeHR3dUg0WVpQR1VsRlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MDY5NjIzCWZpbGU6QUkgVmF1bHRfMC43LjRfeDY0LXNldHVwLmV4ZQorVWxhV0NZQm1HM3pCQzg0UHBHQ3VGYnhwN1oraWlhYVlVSmZ1bzFsTzdrc0FlWkF6SmNvMzM5WnFOd1dmdXhva1M3UnRtRklGamFLU3A4bHBnNVdCdz09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.4/AI-Vault_0.7.4_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXZMejVyMERkeDU4Qm5rOEhvN3lQU3paVVdoNG9xUUFMbFp4Z2dVZ1NaUHMzNDZWVkZZYnp0V2xuM2xDMHQrUDJ0ZWpnaHpWNm83a21FamF3RXZQa3c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE5NTc2CWZpbGU6QUkgVmF1bHRfMC43LjVfeDY0LXNldHVwLmV4ZQpwdU1nSEhTY3ZjNjEwMDFCakZFRjZhbjlXcGVrMzdpYWR3MW5JUFBNUy9Ud2toa0FxSVNyaDVkdyt4cGg2ZWhyYXNNWEE1dHpVdFJjTUN5UVJBOFBCZz09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.5/AI-Vault_0.7.5_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXEwZUQ3TDN4RzJnbVZJdmZMYkl5aDVDcVJpbWtGTGRzRUloOFdsaEZEMWN2ZC9EU2JBcFlSRndMQkJHU1dxbVl3RWxFZlFGUVlFQzdob2NhdWwvUndvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MDY5MTAzCWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negp4NmRnVDhQYU1qdSsyUWxtaUZOL2xMRTcybjJtaXdPZ3hQTlFqUWNsRVFVMzhjN0M2dnFiZ2FMU3o5MloxbDRicTh0Y2tOMnZyRkRPZVVFcHIzTGhDQT09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.4/AI-Vault_0.7.4_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXNCVlNZMWd3ang0MlIzWExOYnBBekFMZ1lvM3BOOHBVYk91RkVkODZuaVZlNXNGNXJLZkYrZVQxQk1Eai81dllYREJiVDRGcnBBYjk3SVVWMmpzS0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE4OTE4CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negpRREUrRXBoKzVJZG44ZzBMb1JHYWdIeWtEa2paZnQ4YXh0eDZsY2orUiszcGZCbXkrTW4wZGxoeWNjZ3pBU1pFcnRSSnY1OFBHMVRTRUZOdEx3RWlEZz09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.5/AI-Vault_0.7.5_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWdMUXZMcHpnbGhVc2E0S1BOQVBFMDlzT255MS82SHlGTVVobEthS1hibDdNanVXWHE5WnlIUXJMeWRLSTFGcjRRak9Ud2YzKzFUOGlMa3Nha0l4ZGcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MDY5MTM3CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negowZUlrMmhhVExYTlFBdXRyWks0NlBiUThGajhXWTg4RjB5SmZXQVNPQ29jZ1BZYjdUYm8yYWN4ZkpURUtiYUFmUFk3aFNPdjJ5cloyeGswTjVaQUJEQT09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.4/AI-Vault_0.7.4_x86_64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXNMTzBUYmsyaUg5T1VMQmwyYXdtYitaU0R4NXB2U2Q5QmVLS1pQS1pia0FWall0YmJYVmZudndqQzFpWG5vczdaK0RqRGhrNFhpVUljTmVhbWVjTHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE4OTQ3CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negpZZVgzYjFUM0dVclo5Y3VHL3J6MlFsOEFCMmxHUWtyRWRXeXV2MUpTTW5hVHQwdU9vYlRCdGRpdDBvd0NIZkVYV2ExQm5YeElZak5DS3V3ek5ia3FDUT09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.5/AI-Vault_0.7.5_x86_64.app.tar.gz"
     }
   }
 }
