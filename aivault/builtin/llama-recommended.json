@@ -1,74 +1,6 @@
 {
-  "version": "20261127",
+  "version": "20261207.2",
   "models": [
-    {
-      "builtin_key": "rec-gemma4-e4b",
-      "name": "Gemma 4 E4B",
-      "params_b": 4,
-      "quant": "Q4_0",
-      "size_bytes": 3435973837,
-      "size_label": "~3.2 GB",
-      "ctx_tokens": 131072,
-      "use_cases": [
-        "chat"
-      ],
-      "runtime_requirement": "official",
-      "artifact": "gguf",
-      "runtime_hint": "稠密架构：UD-IQ2_M 的文件头无 expert_count / expert_used_count / expert_feed_forward_length，张量表无 _exps 与 ffn_gate_inp 路由张量，可分层部分为 0。",
-      "component": false,
-      "vram_need_mb": 3325,
-      "min_ram_gb": 8,
-      "vram_tier": "low",
-      "description_zh": "通用对话：sub-8GB 公认王者，Google 官方 QAT 量化，128K 上下文",
-      "description_en": "",
-      "ledger": {
-        "weights_total_mb": 3277,
-        "dense_weights_mb": 3277,
-        "layerable_weights_mb": 0,
-        "assumed_ctx_tokens": 16384,
-        "kv_cache_mb": 48,
-        "required_resident_mb": 3325,
-        "overflow": "none",
-        "overflow_mb": 0,
-        "over_capacity": "slower",
-        "meta_source": {
-          "weights_total_mb": "derived",
-          "dense_weights_mb": "derived",
-          "layerable_weights_mb": "derived",
-          "assumed_ctx_tokens": "derived",
-          "kv_cache_mb": "derived",
-          "required_resident_mb": "derived",
-          "overflow_mb": "derived"
-        }
-      },
-      "meta_source": {
-        "params_b": "derived",
-        "ctx_tokens": "derived",
-        "size_bytes": "derived",
-        "vram_need_mb": "derived",
-        "min_ram_gb": "derived",
-        "local_match": "not_checked"
-      },
-      "hf_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
-      "ms_url": "https://modelscope.cn/models/unsloth/gemma-4-E4B-it-GGUF",
-      "quark_url": "",
-      "baidu_url": "",
-      "sort_order": 0,
-      "entry_kind": "static_recommended",
-      "reference_vram_gb": null,
-      "vram_floor_gb": null,
-      "ram_need_gb": null,
-      "row_bytes": null,
-      "draft": null,
-      "draft_bytes": null,
-      "vision": null,
-      "vision_bytes": null,
-      "budget": null,
-      "families": [],
-      "platform": [],
-      "upstream": null,
-      "source_tier": "local"
-    },
     {
       "builtin_key": "rec-minicpm5-1b",
       "name": "MiniCPM5-1B",
@@ -206,6 +138,105 @@
       "source_tier": "local"
     },
     {
+      "builtin_key": "rec-qwen4-35b-a3b-q3kxl",
+      "name": "Qwen4-35B-A3B",
+      "params_b": 35,
+      "quant": "UD-Q3_K_XL",
+      "size_bytes": 30881001760,
+      "size_label": "~30.9 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.2 / beside 5.6 GiB，显存地板 7.6 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 28,
+      "vram_tier": "any",
+      "description_zh": "小显存优选：35B MoE 仅 3B 激活，Q3_K_XL 量化，256K 上下文，内置 MTP",
+      "description_en": "Low-VRAM pick: 35B MoE with 3B active, Q3_K_XL, 256K context, built-in MTP",
+      "ledger": {
+        "weights_total_mb": 29450,
+        "dense_weights_mb": 2344,
+        "layerable_weights_mb": 27106,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5296,
+        "overflow": "ram",
+        "overflow_mb": 27106,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 2,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.17,
+      "ram_need_gb": 33.43,
+      "row_bytes": 30881001760,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": null,
+      "vision_bytes": null,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "files": [
+          {
+            "name": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+            "bytes": 19360743520,
+            "role": "weights",
+            "sha256": "3ecae346a732f093669d01389afa4f2c3a2cf5cc0642a4fc58e4cc2733050967"
+          },
+          {
+            "name": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+            "bytes": 11520258240,
+            "role": "weights",
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 902822144,
+            "role": "mmproj",
+            "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
       "builtin_key": "rec-qwen35-9b",
       "name": "Qwen3.5-9B",
       "params_b": 9,
@@ -272,6 +303,105 @@
       "platform": [],
       "upstream": null,
       "source_tier": "local"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-q4km",
+      "name": "Qwen4-35B-A3B",
+      "params_b": 35,
+      "quant": "Q4_K_M",
+      "size_bytes": 35184587040,
+      "size_label": "~32.8 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.9 / beside 4.7 GiB，显存地板 6.7 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 32,
+      "vram_tier": "any",
+      "description_zh": "开源旗舰：35B MoE 仅 3B 激活，原生 GDN+QSA 架构，256K 上下文，内置 MTP；6 GB 显存即可跑",
+      "description_en": "Open flagship: 35B MoE with 3B active, GDN+QSA, 256K context, built-in MTP; runs from 6 GB VRAM",
+      "ledger": {
+        "weights_total_mb": 33554,
+        "dense_weights_mb": 2671,
+        "layerable_weights_mb": 30883,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5623,
+        "overflow": "ram",
+        "overflow_mb": 30883,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 3,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.49,
+      "ram_need_gb": 37.47,
+      "row_bytes": 35184587040,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 902822144,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "files": [
+          {
+            "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "bytes": 23664328800,
+            "role": "weights",
+            "sha256": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76"
+          },
+          {
+            "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "bytes": 11520258240,
+            "role": "weights",
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 902822144,
+            "role": "mmproj",
+            "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+            "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
     },
     {
       "builtin_key": "rec-gemma4-12b",
@@ -343,6 +473,105 @@
       "source_tier": "local"
     },
     {
+      "builtin_key": "rec-qwen4-35b-a3b-q4kxl",
+      "name": "Qwen4-35B-A3B",
+      "params_b": 35,
+      "quant": "UD-Q4_K_XL",
+      "size_bytes": 36239364384,
+      "size_label": "~36.2 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.2 / beside 5.6 GiB，显存地板 7.6 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 33,
+      "vram_tier": "any",
+      "description_zh": "质量优选：Q4_K_XL 量化，35B MoE 仅 3B 激活，256K 上下文，内置 MTP",
+      "description_en": "Quality pick: Q4_K_XL, 35B MoE with 3B active, 256K context, built-in MTP",
+      "ledger": {
+        "weights_total_mb": 34560,
+        "dense_weights_mb": 2751,
+        "layerable_weights_mb": 31809,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5703,
+        "overflow": "ram",
+        "overflow_mb": 31809,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 4,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.57,
+      "ram_need_gb": 38.45,
+      "row_bytes": 36239364384,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": null,
+      "vision_bytes": null,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "files": [
+          {
+            "name": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "bytes": 24719106144,
+            "role": "weights",
+            "sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8"
+          },
+          {
+            "name": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+            "bytes": 11520258240,
+            "role": "weights",
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 902822144,
+            "role": "mmproj",
+            "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
       "builtin_key": "rec-granite41-8b",
       "name": "Granite 4.1 8B",
       "params_b": 8,
@@ -409,6 +638,105 @@
       "platform": [],
       "upstream": null,
       "source_tier": "local"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-q8",
+      "name": "Qwen4-35B-A3B",
+      "params_b": 35,
+      "quant": "Q8_0",
+      "size_bytes": 59993231392,
+      "size_label": "~60.0 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.2 / beside 5.6 GiB，显存地板 7.6 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 53,
+      "vram_tier": "any",
+      "description_zh": "近乎无损：Q8_0 量化，35B MoE 仅 3B 激活，256K 上下文，内置 MTP；需 24 GB 级显存",
+      "description_en": "Near-lossless: Q8_0, 35B MoE with 3B active, 256K context, built-in MTP; wants 24 GB class VRAM",
+      "ledger": {
+        "weights_total_mb": 57214,
+        "dense_weights_mb": 4554,
+        "layerable_weights_mb": 52660,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 7506,
+        "overflow": "ram",
+        "overflow_mb": 52660,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 5,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 24,
+      "vram_floor_gb": 9.33,
+      "ram_need_gb": 43.53,
+      "row_bytes": 59993231392,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": null,
+      "vision_bytes": null,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "files": [
+          {
+            "name": "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+            "bytes": 38232743776,
+            "role": "weights",
+            "sha256": "f39d36937454185d1b29cd90efba3a00ab83ff99e21dccd63df153948a8909f8"
+          },
+          {
+            "name": "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+            "bytes": 21760487616,
+            "role": "weights",
+            "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 902822144,
+            "role": "mmproj",
+            "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
     },
     {
       "builtin_key": "rec-qwen38-27b",
@@ -479,6 +807,192 @@
       "platform": [],
       "upstream": null,
       "source_tier": "local"
+    },
+    {
+      "builtin_key": "rec-qwen36-35b-a3b-q3km",
+      "name": "Qwen3.6-35B-A3B-MTP",
+      "params_b": 35,
+      "quant": "UD-Q3_K_M",
+      "size_bytes": 17104402720,
+      "size_label": "~15.9 GB",
+      "ctx_tokens": null,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存：切分取上游 FAMILIES 常量（arena 14.6 / beside 4.8 GiB，显存地板 6.8 GiB）；数值来自上游 setup.py，未读远端张量表，KV 记为 beside − 稠密残差。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 23,
+      "vram_tier": "any",
+      "description_zh": "速度优选：MoE 3B 激活 + MTP 投机解码，Q3 档更省显存",
+      "description_en": "",
+      "ledger": {
+        "weights_total_mb": 16312,
+        "dense_weights_mb": 1362,
+        "layerable_weights_mb": 14950,
+        "assumed_ctx_tokens": null,
+        "kv_cache_mb": 3553,
+        "required_resident_mb": 4915,
+        "overflow": "ram",
+        "overflow_mb": 14950,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "unknown",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "derived",
+        "ctx_tokens": "unknown",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 6,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 6.8,
+      "ram_need_gb": 21,
+      "row_bytes": 17104402720,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-F16.gguf",
+      "vision_bytes": 899283584,
+      "budget": false,
+      "families": [
+        "qwen36"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+        "revision": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+        "files": [
+          {
+            "name": "Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+            "bytes": 17104402720,
+            "role": "weights",
+            "sha256": "8966dd0cd8c543c4228490a2a8b0e0814fc4f1e6a8e199ceed4de6754ae7b8e1"
+          },
+          {
+            "name": "mmproj-F16.gguf",
+            "bytes": 899283584,
+            "role": "mmproj",
+            "local_name": "mmproj-Qwen3.6-35B-A3B-MTP-F16.gguf",
+            "sha256": "71f3cbc1f7cc0f30d09d41cfa924c0060827ebc33bf15ace7e86661e856f0160"
+          }
+        ],
+        "license": "未取证"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-inkling2-mini-q3kxl",
+      "name": "Inkling 2 Mini",
+      "params_b": 26,
+      "quant": "Q3_K_XL",
+      "size_bytes": 13631779296,
+      "size_label": "~13.6 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层（Inkling 2 原生 KVMem 支持：26.4B 总参 / 3.5B 激活，48 层循环深度）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。dSpark 加速需另选配套草稿件。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 13,
+      "vram_tier": "any",
+      "description_zh": "小显存优选：26.4B MoE 仅 3.5B 激活，48 层循环深度，256K 上下文",
+      "description_en": "Low-VRAM pick: 26.4B MoE with 3.5B active, 48-layer recurrence, 256K context",
+      "ledger": {
+        "weights_total_mb": 13000,
+        "dense_weights_mb": 800,
+        "layerable_weights_mb": 12200,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 656,
+        "required_resident_mb": 1456,
+        "overflow": "ram",
+        "overflow_mb": 12200,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Inkling-2-Mini-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 6,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 16,
+      "vram_floor_gb": 3.42,
+      "ram_need_gb": 10.0,
+      "row_bytes": 13631779296,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 641805760,
+      "budget": null,
+      "families": [
+        "inkling2"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Inkling-2-Mini-GGUF",
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+        "files": [
+          {
+            "name": "Inkling-2-Mini-UD-Q3_K_XL.gguf",
+            "bytes": 13631779296,
+            "role": "weights",
+            "sha256": "e2d03e8c92ac21cff0e3309b95f40dfd27d1825184f0d2bc09db249797273639"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 641805760,
+            "role": "mmproj",
+            "local_name": "mmproj-Inkling-2-Mini-BF16.gguf",
+            "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+          }
+        ],
+        "license": "other"
+      },
+      "source_tier": "A"
     },
     {
       "builtin_key": "rec-qwen36-35b-a3b-mtp",
@@ -570,6 +1084,99 @@
           }
         ],
         "license": "未取证"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-inkling2-mini-q4km",
+      "name": "Inkling 2 Mini",
+      "params_b": 26,
+      "quant": "Q4_K_M",
+      "size_bytes": 16610544608,
+      "size_label": "~16.6 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层（Inkling 2 原生 KVMem 支持：26.4B 总参 / 3.5B 激活，48 层循环深度）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。dSpark 加速需另选配套草稿件。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 16,
+      "vram_tier": "any",
+      "description_zh": "均衡优选：26.4B MoE 仅 3.5B 激活，12 GB 显存流畅",
+      "description_en": "Balanced pick: 26.4B MoE with 3.5B active, comfortable on 12 GB",
+      "ledger": {
+        "weights_total_mb": 15841,
+        "dense_weights_mb": 974,
+        "layerable_weights_mb": 14867,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 656,
+        "required_resident_mb": 1630,
+        "overflow": "ram",
+        "overflow_mb": 14867,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Inkling-2-Mini-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 7,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 16,
+      "vram_floor_gb": 3.59,
+      "ram_need_gb": 10.0,
+      "row_bytes": 16610544608,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 641805760,
+      "budget": null,
+      "families": [
+        "inkling2"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Inkling-2-Mini-GGUF",
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+        "files": [
+          {
+            "name": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+            "bytes": 16610544608,
+            "role": "weights",
+            "sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 641805760,
+            "role": "mmproj",
+            "local_name": "mmproj-Inkling-2-Mini-BF16.gguf",
+            "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+          }
+        ],
+        "license": "other"
       },
       "source_tier": "A"
     },
@@ -673,6 +1280,99 @@
       "source_tier": "A"
     },
     {
+      "builtin_key": "rec-inkling2-mini-q4kxl",
+      "name": "Inkling 2 Mini",
+      "params_b": 26,
+      "quant": "Q4_K_XL",
+      "size_bytes": 17629760736,
+      "size_label": "~17.6 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层（Inkling 2 原生 KVMem 支持：26.4B 总参 / 3.5B 激活，48 层循环深度）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。dSpark 加速需另选配套草稿件。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 17,
+      "vram_tier": "any",
+      "description_zh": "质量优选：Q4_K_XL 量化，26.4B MoE 仅 3.5B 激活",
+      "description_en": "Quality pick: Q4_K_XL, 26.4B MoE with 3.5B active",
+      "ledger": {
+        "weights_total_mb": 16813,
+        "dense_weights_mb": 1034,
+        "layerable_weights_mb": 15779,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 656,
+        "required_resident_mb": 1690,
+        "overflow": "ram",
+        "overflow_mb": 15779,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Inkling-2-Mini-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 8,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 16,
+      "vram_floor_gb": 3.65,
+      "ram_need_gb": 10.0,
+      "row_bytes": 17629760736,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 641805760,
+      "budget": null,
+      "families": [
+        "inkling2"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Inkling-2-Mini-GGUF",
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+        "files": [
+          {
+            "name": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+            "bytes": 17629760736,
+            "role": "weights",
+            "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 641805760,
+            "role": "mmproj",
+            "local_name": "mmproj-Inkling-2-Mini-BF16.gguf",
+            "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+          }
+        ],
+        "license": "other"
+      },
+      "source_tier": "A"
+    },
+    {
       "builtin_key": "rec-glm5-2",
       "name": "GLM-5.3-Flash",
       "params_b": null,
@@ -740,6 +1440,105 @@
       "platform": [],
       "upstream": null,
       "source_tier": "local"
+    },
+    {
+      "builtin_key": "rec-inkling2-mini-q4km-dspark",
+      "name": "Inkling 2 Mini",
+      "params_b": 26,
+      "quant": "Q4_K_M",
+      "size_bytes": 16610544608,
+      "size_label": "~16.6 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层（Inkling 2 原生 KVMem 支持：26.4B 总参 / 3.5B 激活，48 层循环深度）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。dSpark 加速需另选配套草稿件。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 16,
+      "vram_tier": "any",
+      "description_zh": "16 GB 加速版：Q4_K_M + dSpark 草稿件，投机解码提速",
+      "description_en": "16 GB fast: Q4_K_M plus the dSpark draft for speculative decoding",
+      "ledger": {
+        "weights_total_mb": 15841,
+        "dense_weights_mb": 974,
+        "layerable_weights_mb": 14867,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 656,
+        "required_resident_mb": 1630,
+        "overflow": "ram",
+        "overflow_mb": 14867,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Inkling-2-Mini-GGUF",
+      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
+      "baidu_url": "",
+      "sort_order": 9,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 16,
+      "vram_floor_gb": 3.59,
+      "ram_need_gb": 10.0,
+      "row_bytes": 16610544608,
+      "draft": "dspark-Inkling-2-Mini-Q8_0.gguf",
+      "draft_bytes": 503889952,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 641805760,
+      "budget": null,
+      "families": [
+        "inkling2"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Inkling-2-Mini-GGUF",
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+        "files": [
+          {
+            "name": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+            "bytes": 16610544608,
+            "role": "weights",
+            "sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 641805760,
+            "role": "mmproj",
+            "local_name": "mmproj-Inkling-2-Mini-BF16.gguf",
+            "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+          },
+          {
+            "name": "dspark-Inkling-2-Mini-Q8_0.gguf",
+            "bytes": 503889952,
+            "role": "draft",
+            "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+          }
+        ],
+        "license": "other"
+      },
+      "source_tier": "A"
     },
     {
       "builtin_key": "rec-minimax-m27",
@@ -927,99 +1726,6 @@
       "platform": [],
       "upstream": null,
       "source_tier": "local"
-    },
-    {
-      "builtin_key": "rec-qwen36-35b-a3b-q3km",
-      "name": "Qwen3.6-35B-A3B-MTP",
-      "params_b": 35,
-      "quant": "UD-Q3_K_M",
-      "size_bytes": 17104402720,
-      "size_label": "~15.9 GB",
-      "ctx_tokens": null,
-      "use_cases": [
-        "chat",
-        "coding"
-      ],
-      "runtime_requirement": "polystrata",
-      "artifact": "gguf",
-      "runtime_hint": "PolyStrata 走专家缓存：切分取上游 FAMILIES 常量（arena 14.6 / beside 4.8 GiB，显存地板 6.8 GiB）；数值来自上游 setup.py，未读远端张量表，KV 记为 beside − 稠密残差。",
-      "component": false,
-      "vram_need_mb": null,
-      "min_ram_gb": 23,
-      "vram_tier": "any",
-      "description_zh": "速度优选：MoE 3B 激活 + MTP 投机解码，Q3 档更省显存",
-      "description_en": "",
-      "ledger": {
-        "weights_total_mb": 16312,
-        "dense_weights_mb": 1362,
-        "layerable_weights_mb": 14950,
-        "assumed_ctx_tokens": null,
-        "kv_cache_mb": 3553,
-        "required_resident_mb": 4915,
-        "overflow": "ram",
-        "overflow_mb": 14950,
-        "over_capacity": "slower",
-        "meta_source": {
-          "weights_total_mb": "derived",
-          "dense_weights_mb": "derived",
-          "layerable_weights_mb": "derived",
-          "assumed_ctx_tokens": "unknown",
-          "kv_cache_mb": "derived",
-          "required_resident_mb": "derived",
-          "overflow_mb": "derived"
-        }
-      },
-      "meta_source": {
-        "params_b": "derived",
-        "ctx_tokens": "unknown",
-        "size_bytes": "declared",
-        "vram_need_mb": "unknown",
-        "min_ram_gb": "derived",
-        "local_match": "not_checked"
-      },
-      "hf_url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
-      "ms_url": "https://modelscope.cn/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
-      "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
-      "baidu_url": "",
-      "sort_order": 6,
-      "entry_kind": "poly_default",
-      "reference_vram_gb": 8,
-      "vram_floor_gb": 6.8,
-      "ram_need_gb": 21,
-      "row_bytes": 17104402720,
-      "draft": null,
-      "draft_bytes": null,
-      "vision": "mmproj-F16.gguf",
-      "vision_bytes": 899283584,
-      "budget": false,
-      "families": [
-        "qwen36"
-      ],
-      "platform": [
-        "windows",
-        "linux"
-      ],
-      "upstream": {
-        "repo": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
-        "revision": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
-        "files": [
-          {
-            "name": "Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
-            "bytes": 17104402720,
-            "role": "weights",
-            "sha256": "8966dd0cd8c543c4228490a2a8b0e0814fc4f1e6a8e199ceed4de6754ae7b8e1"
-          },
-          {
-            "name": "mmproj-F16.gguf",
-            "bytes": 899283584,
-            "role": "mmproj",
-            "local_name": "mmproj-Qwen3.6-35B-A3B-MTP-F16.gguf",
-            "sha256": "71f3cbc1f7cc0f30d09d41cfa924c0060827ebc33bf15ace7e86661e856f0160"
-          }
-        ],
-        "license": "未取证"
-      },
-      "source_tier": "A"
     },
     {
       "builtin_key": "rec-gemma4-26b-a4b-qat-q4kxl",
@@ -2507,6 +3213,74 @@
         "license": "未取证"
       },
       "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-gemma4-e4b",
+      "name": "Gemma 4 E4B",
+      "params_b": 4,
+      "quant": "Q4_0",
+      "size_bytes": 3435973837,
+      "size_label": "~3.2 GB",
+      "ctx_tokens": 131072,
+      "use_cases": [
+        "chat"
+      ],
+      "runtime_requirement": "official",
+      "artifact": "gguf",
+      "runtime_hint": "稠密架构：UD-IQ2_M 的文件头无 expert_count / expert_used_count / expert_feed_forward_length，张量表无 _exps 与 ffn_gate_inp 路由张量，可分层部分为 0。",
+      "component": false,
+      "vram_need_mb": 3325,
+      "min_ram_gb": 8,
+      "vram_tier": "low",
+      "description_zh": "通用对话：sub-8GB 公认王者，Google 官方 QAT 量化，128K 上下文",
+      "description_en": "",
+      "ledger": {
+        "weights_total_mb": 3277,
+        "dense_weights_mb": 3277,
+        "layerable_weights_mb": 0,
+        "assumed_ctx_tokens": 16384,
+        "kv_cache_mb": 48,
+        "required_resident_mb": 3325,
+        "overflow": "none",
+        "overflow_mb": 0,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "derived",
+        "ctx_tokens": "derived",
+        "size_bytes": "derived",
+        "vram_need_mb": "derived",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/gemma-4-E4B-it-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 0,
+      "entry_kind": "static_recommended",
+      "reference_vram_gb": null,
+      "vram_floor_gb": null,
+      "ram_need_gb": null,
+      "row_bytes": null,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": null,
+      "vision_bytes": null,
+      "budget": null,
+      "families": [],
+      "platform": [],
+      "upstream": null,
+      "source_tier": "local"
     }
   ]
 }
