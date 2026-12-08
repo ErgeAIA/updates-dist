@@ -1,19 +1,19 @@
 {
-  "version": "0.7.2",
-  "notes": "\n### 优化\n\n- **弹窗与悬停提示的底色跟随主题**：快捷键弹窗、悬停说明、图片预览工具栏等浮层不再是与正文同色的中性灰，改为以代码块底色为基准、比正文画布略亮一档\n\n### 修复\n\n- **夜灯与 Solarized 浅色主题弹窗内的小字更清晰**：说明性小字在浮层底色上的对比度提升到 4.5:1 以上\n- **`Ctrl+Alt+O` 现在真的打开文件夹**：此前该快捷键被「打开文件」分支抢先命中、键盘上无法打开文件夹，现按下后直接弹出选择文件夹对话框\n- **图片预览右键「保存」在暂不支持的场景给出提示**：保存本地图片时不再静默无反应，改为弹出「暂不支持保存本地图片」提示\n\n",
-  "pub_date": "2026-12-08T05:16:21.970Z",
+  "version": "0.7.3",
+  "notes": "\n### 修复\n\n- **图片/SVG 预览滚轮缩放不再带动正文滚动**：此前预览里滚轮缩放用 React 合成事件拦截，挡不住原生滚动监听，缩放时正文会跟着滚；现改为原生监听并彻底阻断传播\n\n",
+  "pub_date": "2026-12-08T06:57:03.573Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYW4rUXhUYjVlczQxeDYrdXlYU1VkakFzN3BuQlZpR3VjNkdmekczUzVYdUhFckNib0oyVmxOQUVySnJlNXBqMm9zRGJXQkEwNlZ6cy9UNnVrZjdUK1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2OTE1CWZpbGU6RXJnZU1EXzAuNy4yX3g2NC1zZXR1cC5leGUKbUpuU3FZMTc3aWpQQmRuQm0wZlpnaU5PMndBSmV6V1pTbldhcmVZL3lyL3NHRHZLTUJZVTFWb2Evd0VLNmc3QzJNMHc2RWErSytmZzg3Q1QrK0JVQ3c9PQo=",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.2/ErgeMD_0.7.2_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYXE1UVFrbVcwUzBtbkhzWmNRWXVlaExkOHB2MlJBRnRiN2U4ckRCVU83Vi9rNS9pY0plbFpKRHI0K3VsZTd0QTRIRW5vMlZnZHA0eGxpd1drTDVTaFFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEyOTE2CWZpbGU6RXJnZU1EXzAuNy4zX3g2NC1zZXR1cC5leGUKbUtTaEt3VHppYWFjTitJcGE2cFVBYUhFK2FXOVZMMGdjdWl3Zi9Rbkl3Y2JiNHAxU3lMSWVlWTJjT2hvUk1iYlk5bi9PeCs2RmZqVyszNGNOQzEzQXc9PQo=",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.3/ErgeMD_0.7.3_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYW13bVdjWkZ6aWd0RXJCcXEzVGF4OTFBVEJnR0JWYjZoVC8xMjg4Z0RxMVRWKzNnbjdMVjdCUG9WMG9uanVOQ3pIRDJvSmdrMWEvK2RnNWdUVHdTTHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2Njc4CWZpbGU6RXJnZU1ELmFwcC50YXIuZ3oKb1pVNFBGZFo2UlRtRUJPTUVUQkl5RU9Sa3BTdHZ2N1FmYisvcXFvWEd2VXg5MlNnNHR6WWMzK1BFUmlXb3ViT0gxQ3pDRmU1V00wQnVjRGlETDk0QUE9PQo=",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.2/ErgeMD_0.7.2_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYWw2Wk9Ec1AwakdaQTRDMTYzRHBVNThCNGxZd3dKb1lBOUZRNWw0d2xTcXd6UFdTRUl6UTBmY2lYcm1yUnQraFhET3U1UDNvUU10ZG9xTWlTazU2T1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEyODg5CWZpbGU6RXJnZU1ELmFwcC50YXIuZ3oKR3NBcFUyYTdsaVFTMnJEeGY1OEhHY2xBVnZVSWs3TUVVZGdEbmNnUTllMFVPTjZKb0FvMTFRNU10Y0ZYSW4xOWEvREdCY0F3TERDd3FkRmorWUtmQ0E9PQo=",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.3/ErgeMD_0.7.3_aarch64.app.tar.gz"
     },
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYXBwVTY0cmFONSt2UFhpQW5Nd3lFSXMrVWl0SlVwUjJlN0dzK2c2VndQQXlPTnMwUGhzQUptQ056RWthUm95TFltRjZiUUQ4ajM0dUh6a3h0dXVXVGdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2OTI2CWZpbGU6RXJnZU1EXzAuNy4yX2FtZDY0LkFwcEltYWdlCnp3YmRUVzdyVk44TVNEQ0c3dERneHpEVlU4ZU9XZnBiTlNrZUZsamtPVGJzUWtIYXdPY29DMnpnelVFc3I0VjVtQjMvZVZPTFlNRjZiSVh6N2ZXTEF3PT0K",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.2/ErgeMD_0.7.2_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYW9mQ2RJckJYRjZZeGZlRy9xR2o0Tkdma05WWHhyNGM5NE0ySkxYRDUwdjVQZGdiOHBlUzRBaElYNDUwTDdEckRZV2xQMXRQYmRDV0hyZUVSNUhaeWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEyODc1CWZpbGU6RXJnZU1EXzAuNy4zX2FtZDY0LkFwcEltYWdlCm5SVHFFYzVaNmlkTFlNeVpPOWZUcTRSamcxWE5BcThMdkpCMTJBM1Z4L3M3Mmw4MHpudWM1Nk51TDNmaVlBUi9RSGtrTXBzZTlwZTBZdzk0SVhsN0R3PT0K",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.3/ErgeMD_0.7.3_amd64.AppImage"
     }
   }
 }
