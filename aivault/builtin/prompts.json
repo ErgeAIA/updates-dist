@@ -1,5 +1,5 @@
 {
-  "version": "20261113.1",
+  "version": "20261208",
   "items": [
     {
       "builtin_key": "prompt-chatgpt-2w",
@@ -224,6 +224,34 @@
         "⭐ 收藏",
         "prompt-润色",
         "prompt-专家"
+      ]
+    },
+    {
+      "builtin_key": "agent-文本审计与盲测消融",
+      "name": "Agent 文本审计与盲测消融",
+      "description": "盘点仓库内所有面向 Agent 的非结构化文本（AGENTS.md、skills、cursor rules、架构/规范文档），把可强制执行的声明转成代码、类型、lint 和测试，删除死文本，并以盲测消融证明剩余文字确实值得占用上下文窗口。",
+      "content": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+      "cover_color": "rose",
+      "notes": "运行前先提交一个干净 commit 或备份，第 2 步的删除动作不可逆；已有用户反馈该提示会误删 pstack 配置文件",
+      "tags": [
+        "prompt-代码库治理",
+        "prompt-土豆姐",
+        "prompt-上下文优化",
+        "⭐ 收藏"
+      ]
+    },
+    {
+      "builtin_key": "妄想式提示词-delusional-prompting",
+      "name": "妄想式提示词 Delusional Prompting",
+      "description": "用远超合理范围的目标逼 Agent 放弃局部打补丁，转向重构与根本解法；四条示例分别覆盖性能提速、代码库精简、历史 bug 转属性测试、隐式不变量形式化证明。",
+      "content": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+      "cover_color": "brand",
+      "notes": "目标可以妄想，验收不能妄想。先跑通现有测试并记录基准数字，再下大目标，验收只看测试与数据。",
+      "tags": [
+        "prompt-土豆姐",
+        "prompt-提示词心法",
+        "prompt-性能优化",
+        "⭐ 收藏"
       ]
     }
   ]
