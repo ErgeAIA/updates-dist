@@ -1,5 +1,5 @@
 {
-  "version": "20261207.2",
+  "version": "20261218.1",
   "models": [
     {
       "builtin_key": "rec-minicpm5-1b",
@@ -151,13 +151,13 @@
       ],
       "runtime_requirement": "polystrata",
       "artifact": "gguf",
-      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.2 / beside 5.6 GiB，显存地板 7.6 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 26.47 / beside 5.17 GiB，显存地板 7.17 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002（00002 为 n-gram 表，SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
       "component": false,
       "vram_need_mb": null,
       "min_ram_gb": 28,
       "vram_tier": "any",
-      "description_zh": "小显存优选：35B MoE 仅 3B 激活，Q3_K_XL 量化，256K 上下文，内置 MTP",
-      "description_en": "Low-VRAM pick: 35B MoE with 3B active, Q3_K_XL, 256K context, built-in MTP",
+      "description_zh": "小显存优选：35B MoE 仅 3B 激活，UD-Q3_K_XL 量化，原生 1M 上下文（KVMem 运行预设按 256K 档运行），内置 MTP；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Low-VRAM pick: 35B MoE with 3B active, UD-Q3_K_XL, native 1M context (KVMem runtime preset runs at 256K), built-in MTP; DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
       "ledger": {
         "weights_total_mb": 29450,
         "dense_weights_mb": 2344,
@@ -198,8 +198,8 @@
       "row_bytes": 30881001760,
       "draft": null,
       "draft_bytes": null,
-      "vision": null,
-      "vision_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 902822144,
       "budget": null,
       "families": [
         "qwen4"
@@ -210,13 +210,13 @@
       ],
       "upstream": {
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
         "files": [
           {
             "name": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
             "bytes": 19360743520,
             "role": "weights",
-            "sha256": "3ecae346a732f093669d01389afa4f2c3a2cf5cc0642a4fc58e4cc2733050967"
+            "sha256": "8f74f0d5a9dda914c5dc2046249002d529cdbb84155559514921779d68b61810"
           },
           {
             "name": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
@@ -308,7 +308,7 @@
       "builtin_key": "rec-qwen4-35b-a3b-q4km",
       "name": "Qwen4-35B-A3B",
       "params_b": 35,
-      "quant": "Q4_K_M",
+      "quant": "UD-Q4_K_M",
       "size_bytes": 35184587040,
       "size_label": "~32.8 GB",
       "ctx_tokens": 1048576,
@@ -318,13 +318,13 @@
       ],
       "runtime_requirement": "polystrata",
       "artifact": "gguf",
-      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.9 / beside 4.7 GiB，显存地板 6.7 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 30.16 / beside 5.49 GiB，显存地板 7.49 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002（00002 为 n-gram 表，SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
       "component": false,
       "vram_need_mb": null,
       "min_ram_gb": 32,
       "vram_tier": "any",
-      "description_zh": "开源旗舰：35B MoE 仅 3B 激活，原生 GDN+QSA 架构，256K 上下文，内置 MTP；6 GB 显存即可跑",
-      "description_en": "Open flagship: 35B MoE with 3B active, GDN+QSA, 256K context, built-in MTP; runs from 6 GB VRAM",
+      "description_zh": "开源旗舰：35B MoE 仅 3B 激活，原生 GDN+QSA 架构，UD-Q4_K_M 量化，原生 1M 上下文（KVMem 运行预设按 256K 档运行），内置 MTP；6 GB 显存即可跑；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Open flagship: 35B MoE with 3B active, GDN+QSA, UD-Q4_K_M, native 1M context (KVMem runtime preset runs at 256K), built-in MTP; runs from 6 GB VRAM; DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
       "ledger": {
         "weights_total_mb": 33554,
         "dense_weights_mb": 2671,
@@ -377,13 +377,13 @@
       ],
       "upstream": {
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
         "files": [
           {
             "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
             "bytes": 23664328800,
             "role": "weights",
-            "sha256": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76"
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
           },
           {
             "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
@@ -486,13 +486,13 @@
       ],
       "runtime_requirement": "polystrata",
       "artifact": "gguf",
-      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.2 / beside 5.6 GiB，显存地板 7.6 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 31.06 / beside 5.57 GiB，显存地板 7.57 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002（00002 为 n-gram 表，SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
       "component": false,
       "vram_need_mb": null,
       "min_ram_gb": 33,
       "vram_tier": "any",
-      "description_zh": "质量优选：Q4_K_XL 量化，35B MoE 仅 3B 激活，256K 上下文，内置 MTP",
-      "description_en": "Quality pick: Q4_K_XL, 35B MoE with 3B active, 256K context, built-in MTP",
+      "description_zh": "质量优选：UD-Q4_K_XL 量化，35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行），内置 MTP；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Quality pick: UD-Q4_K_XL, 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K), built-in MTP; DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
       "ledger": {
         "weights_total_mb": 34560,
         "dense_weights_mb": 2751,
@@ -533,8 +533,8 @@
       "row_bytes": 36239364384,
       "draft": null,
       "draft_bytes": null,
-      "vision": null,
-      "vision_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 902822144,
       "budget": null,
       "families": [
         "qwen4"
@@ -545,19 +545,217 @@
       ],
       "upstream": {
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
         "files": [
           {
             "name": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
             "bytes": 24719106144,
             "role": "weights",
-            "sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8"
+            "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
           },
           {
             "name": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
             "bytes": 11520258240,
             "role": "weights",
             "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 902822144,
+            "role": "mmproj",
+            "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-q5km",
+      "name": "Qwen4-35B-A3B",
+      "params_b": 35,
+      "quant": "UD-Q5_K_M",
+      "size_bytes": 42378167072,
+      "size_label": "~42.4 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 36.33 / beside 6.02 GiB，显存地板 8.02 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002（00002 为 n-gram 表，SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 38,
+      "vram_tier": "any",
+      "description_zh": "均衡进阶：UD-Q5_K_M 量化，35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行），内置 MTP；适配 16–24 GB+ 显存 + 64 GB+ 内存组合；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Balanced step up: UD-Q5_K_M, 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K), built-in MTP; for 16–24 GB+ VRAM with 64 GB+ RAM; DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
+      "ledger": {
+        "weights_total_mb": 40415,
+        "dense_weights_mb": 3217,
+        "layerable_weights_mb": 37198,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 6169,
+        "overflow": "ram",
+        "overflow_mb": 37198,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 5,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 24,
+      "vram_floor_gb": 8.02,
+      "ram_need_gb": 27.03,
+      "row_bytes": 42378167072,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 902822144,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "files": [
+          {
+            "name": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+            "bytes": 27017822816,
+            "sha256": "c771c1adb2327a9948a272853e727b2e416a2e8f05b1f2dd4dfc73a9cb05db5d",
+            "role": "weights"
+          },
+          {
+            "name": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+            "bytes": 15360344256,
+            "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+            "role": "weights"
+          },
+          {
+            "name": "mmproj-BF16.gguf",
+            "bytes": 902822144,
+            "role": "mmproj",
+            "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-q6k",
+      "name": "Qwen4-35B-A3B",
+      "params_b": 35,
+      "quant": "UD-Q6_K",
+      "size_bytes": 50947469600,
+      "size_label": "~50.9 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 43.67 / beside 6.66 GiB，显存地板 8.66 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002（00002 为 n-gram 表，SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 45,
+      "vram_tier": "any",
+      "description_zh": "高质量档：UD-Q6_K 量化，35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行），内置 MTP；适配 16–24 GB+ 显存 + 64 GB+ 内存组合；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "High-quality pick: UD-Q6_K, 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K), built-in MTP; for 16–24 GB+ VRAM with 64 GB+ RAM; DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
+      "ledger": {
+        "weights_total_mb": 48587,
+        "dense_weights_mb": 3868,
+        "layerable_weights_mb": 44719,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 6820,
+        "overflow": "ram",
+        "overflow_mb": 44719,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "declared",
+        "ctx_tokens": "declared",
+        "size_bytes": "declared",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 6,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 24,
+      "vram_floor_gb": 8.66,
+      "ram_need_gb": 35.05,
+      "row_bytes": 50947469600,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 902822144,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "files": [
+          {
+            "name": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+            "bytes": 29186981984,
+            "sha256": "7a514ffeccea084e8e3713aac9b63f0df1d14c39b2aa806b845ae2645d4d550a",
+            "role": "weights"
+          },
+          {
+            "name": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+            "bytes": 21760487616,
+            "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+            "role": "weights"
           },
           {
             "name": "mmproj-BF16.gguf",
@@ -653,13 +851,13 @@
       ],
       "runtime_requirement": "polystrata",
       "artifact": "gguf",
-      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：切分取上游 FAMILIES 常量（arena 30.2 / beside 5.6 GiB，显存地板 7.6 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002。",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 51.43 / beside 7.33 GiB，显存地板 9.33 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。分片模型只需选首个 00001-of-00002（00002 为 n-gram 表，SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
       "component": false,
       "vram_need_mb": null,
       "min_ram_gb": 53,
       "vram_tier": "any",
-      "description_zh": "近乎无损：Q8_0 量化，35B MoE 仅 3B 激活，256K 上下文，内置 MTP；需 24 GB 级显存",
-      "description_en": "Near-lossless: Q8_0, 35B MoE with 3B active, 256K context, built-in MTP; wants 24 GB class VRAM",
+      "description_zh": "近乎无损：Q8_0 量化，35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行），内置 MTP，需 24 GB 级显存；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Near-lossless: Q8_0, 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K), built-in MTP, wants 24 GB class VRAM; DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
       "ledger": {
         "weights_total_mb": 57214,
         "dense_weights_mb": 4554,
@@ -692,7 +890,7 @@
       "ms_url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF",
       "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
       "baidu_url": "",
-      "sort_order": 5,
+      "sort_order": 7,
       "entry_kind": "poly_default",
       "reference_vram_gb": 24,
       "vram_floor_gb": 9.33,
@@ -700,8 +898,8 @@
       "row_bytes": 59993231392,
       "draft": null,
       "draft_bytes": null,
-      "vision": null,
-      "vision_bytes": null,
+      "vision": "mmproj-BF16.gguf",
+      "vision_bytes": 902822144,
       "budget": null,
       "families": [
         "qwen4"
@@ -712,13 +910,13 @@
       ],
       "upstream": {
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
         "files": [
           {
             "name": "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
             "bytes": 38232743776,
             "role": "weights",
-            "sha256": "f39d36937454185d1b29cd90efba3a00ab83ff99e21dccd63df153948a8909f8"
+            "sha256": "6c05843b3969dfe5cddd363859390cbd3c945442feee71928c03a15ac539ba04"
           },
           {
             "name": "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
@@ -732,6 +930,406 @@
             "role": "mmproj",
             "local_name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
             "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-gsq-iq2s",
+      "name": "Qwen4-35B-A3B GSQ-RCO",
+      "params_b": 35,
+      "quant": "IQ2_S",
+      "size_bytes": 35146879456,
+      "size_label": "~35.1 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 30.13 / beside 5.49 GiB，显存地板 7.49 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。主分片选首个 00001-of-00002，共享 n-gram 表 Q8_0 落盘为 Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf（SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 38,
+      "vram_tier": "any",
+      "description_zh": "低比特优选：GSQ-RCO IQ2_S（2.75 bpw）高保留量化，适合 6–8 GB 显存起步（当前账本保守内存下限 38 GB；若按 SSD 按需读 n-gram，实际内存占用可进一步降低）；35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行）；主分片需配共享 n-gram 表（Q8_0，落盘为 00002-of-00002，SSD 按需读取）；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Low-bit pick: GSQ-RCO IQ2_S (2.75 bpw) high-retention quantization, starting from 6–8 GB VRAM (the current ledger keeps a conservative 38 GB RAM floor; streaming the n-gram table from SSD can lower actual memory use); 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K); main shard needs the shared n-gram table (Q8_0, saved as 00002-of-00002, streamed from SSD); DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
+      "ledger": {
+        "weights_total_mb": 33518,
+        "dense_weights_mb": 2668,
+        "layerable_weights_mb": 30850,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5620,
+        "overflow": "ram",
+        "overflow_mb": 30850,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "derived",
+        "ctx_tokens": "derived",
+        "size_bytes": "derived",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ms_url": "https://modelscope.cn/models/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 8,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.49,
+      "ram_need_gb": 37.43,
+      "row_bytes": 35146879456,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+      "vision_bytes": 902822048,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "revision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+        "files": [
+          {
+            "name": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+            "bytes": 13386391840,
+            "role": "weights",
+            "sha256": "d7d93422aa6c6dc9b98aec2e641f4d623c01345e51a7252056694c794e09af11"
+          },
+          {
+            "name": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "bytes": 21760487616,
+            "role": "weights",
+            "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+            "local_name": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf"
+          },
+          {
+            "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "bytes": 902822048,
+            "role": "mmproj",
+            "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+            "local_name": "mmproj-Qwen4-35B-A3B-GSQ-RCO-BF16.gguf"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-gsq-q2kxl",
+      "name": "Qwen4-35B-A3B GSQ-RCO",
+      "params_b": 35,
+      "quant": "Q2_K_XL",
+      "size_bytes": 36223414752,
+      "size_label": "~36.2 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 31.05 / beside 5.57 GiB，显存地板 7.57 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。主分片选首个 00001-of-00002，共享 n-gram 表 Q8_0 落盘为 Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00002-of-00002.gguf（SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 39,
+      "vram_tier": "any",
+      "description_zh": "均衡低比特：GSQ-RCO Q2_K_XL（3.00 bpw）高保留量化，面向 6–8 GB 显存；35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行）；主分片需配共享 n-gram 表（Q8_0，落盘为 00002-of-00002，SSD 按需读取）；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Balanced low-bit pick: GSQ-RCO Q2_K_XL (3.00 bpw) high-retention quantization for 6–8 GB VRAM; 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K); main shard needs the shared n-gram table (Q8_0, saved as 00002-of-00002, streamed from SSD); DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
+      "ledger": {
+        "weights_total_mb": 34545,
+        "dense_weights_mb": 2750,
+        "layerable_weights_mb": 31795,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5702,
+        "overflow": "ram",
+        "overflow_mb": 31795,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "derived",
+        "ctx_tokens": "derived",
+        "size_bytes": "derived",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ms_url": "https://modelscope.cn/models/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 9,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.57,
+      "ram_need_gb": 38.44,
+      "row_bytes": 36223414752,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+      "vision_bytes": 902822048,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "revision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+        "files": [
+          {
+            "name": "Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf",
+            "bytes": 14462927136,
+            "role": "weights",
+            "sha256": "a8b4b6a39d44fb17547b1fecf2882d59cd9b49de3c2c67ac666c2cbccfc28de8"
+          },
+          {
+            "name": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "bytes": 21760487616,
+            "role": "weights",
+            "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+            "local_name": "Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00002-of-00002.gguf"
+          },
+          {
+            "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "bytes": 902822048,
+            "role": "mmproj",
+            "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+            "local_name": "mmproj-Qwen4-35B-A3B-GSQ-RCO-BF16.gguf"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-gsq-iq3xxs",
+      "name": "Qwen4-35B-A3B GSQ-RCO",
+      "params_b": 35,
+      "quant": "IQ3_XXS",
+      "size_bytes": 37298401760,
+      "size_label": "~37.3 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 31.97 / beside 5.65 GiB，显存地板 7.65 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。主分片选首个 00001-of-00002，共享 n-gram 表 Q8_0 落盘为 Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf（SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 40,
+      "vram_tier": "any",
+      "description_zh": "高保留低比特：GSQ-RCO IQ3_XXS（3.25 bpw）量化，面向 6–8 GB 显存；35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行）；主分片需配共享 n-gram 表（Q8_0，落盘为 00002-of-00002，SSD 按需读取）；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "High-retention low-bit pick: GSQ-RCO IQ3_XXS (3.25 bpw) quantization for 6–8 GB VRAM; 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K); main shard needs the shared n-gram table (Q8_0, saved as 00002-of-00002, streamed from SSD); DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
+      "ledger": {
+        "weights_total_mb": 35570,
+        "dense_weights_mb": 2831,
+        "layerable_weights_mb": 32739,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5783,
+        "overflow": "ram",
+        "overflow_mb": 32739,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "derived",
+        "ctx_tokens": "derived",
+        "size_bytes": "derived",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ms_url": "https://modelscope.cn/models/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 10,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.65,
+      "ram_need_gb": 39.45,
+      "row_bytes": 37298401760,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+      "vision_bytes": 902822048,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "revision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+        "files": [
+          {
+            "name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+            "bytes": 15537914144,
+            "role": "weights",
+            "sha256": "6c9edd5ee7913f23bb57160408b0f9c7acf9d92354b84dcaba7bdbc0a0e5b033"
+          },
+          {
+            "name": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "bytes": 21760487616,
+            "role": "weights",
+            "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+            "local_name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"
+          },
+          {
+            "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "bytes": 902822048,
+            "role": "mmproj",
+            "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+            "local_name": "mmproj-Qwen4-35B-A3B-GSQ-RCO-BF16.gguf"
+          }
+        ],
+        "license": "apache-2.0"
+      },
+      "source_tier": "A"
+    },
+    {
+      "builtin_key": "rec-qwen4-35b-a3b-gsq-iq3s",
+      "name": "Qwen4-35B-A3B GSQ-RCO",
+      "params_b": 35,
+      "quant": "IQ3_S",
+      "size_bytes": 38374437344,
+      "size_label": "~38.4 GB",
+      "ctx_tokens": 1048576,
+      "use_cases": [
+        "chat",
+        "coding"
+      ],
+      "runtime_requirement": "polystrata",
+      "artifact": "gguf",
+      "runtime_hint": "PolyStrata 走专家缓存 + KV 分层：账本按参数量占比推算（arena 32.89 / beside 5.73 GiB，显存地板 7.73 GiB）。host KV 按内存档位分配：32GB→8GB、48GB→12GB、64GB 及以上→16GB。主分片选首个 00001-of-00002，共享 n-gram 表 Q8_0 落盘为 Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf（SSD 按需读取）。DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3；外部 MTP 头可覆盖内置 MTP。",
+      "component": false,
+      "vram_need_mb": null,
+      "min_ram_gb": 41,
+      "vram_tier": "any",
+      "description_zh": "速度取向低比特：GSQ-RCO IQ3_S（3.50 bpw）量化，6–8 GB 显存起步、16 GB 显存约可常驻三成专家层，其余专家溢出内存；35B MoE 仅 3B 激活，原生 1M 上下文（KVMem 运行预设按 256K 档运行）；主分片需配共享 n-gram 表（Q8_0，落盘为 00002-of-00002，SSD 按需读取）；DMTP 草稿 ≥10 GB 显存自动启用、6–8 GB 保持 MTP=3，可用外部 MTP 头覆盖内置 MTP",
+      "description_en": "Speed-oriented low-bit pick: GSQ-RCO IQ3_S (3.50 bpw), starting from 6–8 GB VRAM; a 16 GB card holds roughly a third of the expert layers, with the rest spilled to RAM; 35B MoE with 3B active, native 1M context (KVMem runtime preset runs at 256K); main shard needs the shared n-gram table (Q8_0, saved as 00002-of-00002, streamed from SSD); DMTP drafting auto-enables at ≥10 GB VRAM, 6–8 GB keeps MTP=3, and an external MTP head can override the built-in one",
+      "ledger": {
+        "weights_total_mb": 36596,
+        "dense_weights_mb": 2913,
+        "layerable_weights_mb": 33683,
+        "assumed_ctx_tokens": 36864,
+        "kv_cache_mb": 2952,
+        "required_resident_mb": 5865,
+        "overflow": "ram",
+        "overflow_mb": 33683,
+        "over_capacity": "slower",
+        "meta_source": {
+          "weights_total_mb": "derived",
+          "dense_weights_mb": "derived",
+          "layerable_weights_mb": "derived",
+          "assumed_ctx_tokens": "derived",
+          "kv_cache_mb": "derived",
+          "required_resident_mb": "derived",
+          "overflow_mb": "derived"
+        }
+      },
+      "meta_source": {
+        "params_b": "derived",
+        "ctx_tokens": "derived",
+        "size_bytes": "derived",
+        "vram_need_mb": "unknown",
+        "min_ram_gb": "derived",
+        "local_match": "not_checked"
+      },
+      "hf_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ms_url": "https://modelscope.cn/models/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "quark_url": "",
+      "baidu_url": "",
+      "sort_order": 11,
+      "entry_kind": "poly_default",
+      "reference_vram_gb": 8,
+      "vram_floor_gb": 7.73,
+      "ram_need_gb": 40.45,
+      "row_bytes": 38374437344,
+      "draft": null,
+      "draft_bytes": null,
+      "vision": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+      "vision_bytes": 902822048,
+      "budget": null,
+      "families": [
+        "qwen4"
+      ],
+      "platform": [
+        "windows",
+        "linux"
+      ],
+      "upstream": {
+        "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "revision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+        "files": [
+          {
+            "name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+            "bytes": 16613949728,
+            "role": "weights",
+            "sha256": "4177fa7433d4f4d98a079d2520ae85316151ed883b2a2f2fd1ab05d18c2d73c6"
+          },
+          {
+            "name": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "bytes": 21760487616,
+            "role": "weights",
+            "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+            "local_name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
+          },
+          {
+            "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "bytes": 902822048,
+            "role": "mmproj",
+            "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+            "local_name": "mmproj-Qwen4-35B-A3B-GSQ-RCO-BF16.gguf"
           }
         ],
         "license": "apache-2.0"
@@ -758,8 +1356,8 @@
       "vram_need_mb": 22466,
       "min_ram_gb": 32,
       "vram_tier": "high",
-      "description_zh": "通用旗舰：当前综合榜第 1，原生视觉，1M 上下文",
-      "description_en": "",
+      "description_zh": "上代通用旗舰：原生视觉，1M 上下文；llama.cpp 16GB+ 显存档备选（PolyStrata 主线推荐 Qwen4）",
+      "description_en": "Previous-gen general flagship: native vision, 1M context; llama.cpp 16 GB+ alternative (PolyStrata mainline recommends Qwen4)",
       "ledger": {
         "weights_total_mb": 16896,
         "dense_weights_mb": 16896,
@@ -792,7 +1390,7 @@
       "ms_url": "https://modelscope.cn/models/unsloth/Qwen3.8-27B-GGUF",
       "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
       "baidu_url": "",
-      "sort_order": 6,
+      "sort_order": 13,
       "entry_kind": "static_recommended",
       "reference_vram_gb": null,
       "vram_floor_gb": null,
@@ -958,7 +1556,7 @@
       "entry_kind": "poly_default",
       "reference_vram_gb": 16,
       "vram_floor_gb": 3.42,
-      "ram_need_gb": 10.0,
+      "ram_need_gb": 10,
       "row_bytes": 13631779296,
       "draft": null,
       "draft_bytes": null,
@@ -1144,7 +1742,7 @@
       "entry_kind": "poly_default",
       "reference_vram_gb": 16,
       "vram_floor_gb": 3.59,
-      "ram_need_gb": 10.0,
+      "ram_need_gb": 10,
       "row_bytes": 16610544608,
       "draft": null,
       "draft_bytes": null,
@@ -1336,7 +1934,7 @@
       "entry_kind": "poly_default",
       "reference_vram_gb": 16,
       "vram_floor_gb": 3.65,
-      "ram_need_gb": 10.0,
+      "ram_need_gb": 10,
       "row_bytes": 17629760736,
       "draft": null,
       "draft_bytes": null,
@@ -1498,7 +2096,7 @@
       "entry_kind": "poly_default",
       "reference_vram_gb": 16,
       "vram_floor_gb": 3.59,
-      "ram_need_gb": 10.0,
+      "ram_need_gb": 10,
       "row_bytes": 16610544608,
       "draft": "dspark-Inkling-2-Mini-Q8_0.gguf",
       "draft_bytes": 503889952,
@@ -1628,8 +2226,8 @@
       "vram_need_mb": 14679,
       "min_ram_gb": 32,
       "vram_tier": "mid",
-      "description_zh": "分支运行时 IQ3 配方的 MTP 版量化，16GB 显存跑 256K 用的就是它",
-      "description_en": "",
+      "description_zh": "历史 KVMEM / llama.cpp 分支通道备选：IQ3 配方的 MTP 版量化，16GB 显存需预留余量",
+      "description_en": "Legacy KVMEM / llama.cpp channel alternative: IQ3 recipe with MTP; 16 GB VRAM needs headroom",
       "ledger": {
         "weights_total_mb": 11559,
         "dense_weights_mb": 11559,
@@ -1662,7 +2260,7 @@
       "ms_url": "https://modelscope.cn/models/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "quark_url": "https://pan.quark.cn/s/65ac0dc1128f?pwd=Bq7m",
       "baidu_url": "",
-      "sort_order": 11,
+      "sort_order": 15,
       "entry_kind": "static_recommended",
       "reference_vram_gb": null,
       "vram_floor_gb": null,
@@ -3282,5 +3880,150 @@
       "upstream": null,
       "source_tier": "local"
     }
-  ]
+  ],
+  "official_combos": {
+    "source": "https://github.com/kvmem/kvmem/releases/tag/v0.20.poly2",
+    "captured_at": "2026-12-18",
+    "target_model": "Qwen4-35B-A3B",
+    "target_family": "qwen4",
+    "preset_note_key": "local_models.official_combo_preset_note",
+    "combos": [
+      {
+        "id": "vram-6-8_ram-16",
+        "tier": 1,
+        "vram_min_gb": 6,
+        "vram_max_gb": 8,
+        "vram_open_from_gb": null,
+        "ram_min_gb": 16,
+        "ram_max_gb": null,
+        "host_kv_key": "local_models.official_combo_kv_lower_4_6",
+        "speculative_key": "local_models.official_combo_spec_tier1",
+        "vision_key": "local_models.official_combo_vision_tier1",
+        "preset_key": "local_models.official_combo_preset_short",
+        "upstream_note_key": null,
+        "quant_options": [
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-gsq-iq2s",
+            "quant": "IQ2_S",
+            "weights_gib": "12.5",
+            "role_key": "local_models.official_combo_role_low_vram"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-gsq-q2kxl",
+            "quant": "Q2_K_XL",
+            "weights_gib": "13.5",
+            "role_key": "local_models.official_combo_role_low_vram"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-gsq-iq3xxs",
+            "quant": "IQ3_XXS",
+            "weights_gib": "14.5",
+            "role_key": "local_models.official_combo_role_low_vram"
+          }
+        ]
+      },
+      {
+        "id": "vram-6-8_ram-32",
+        "tier": 2,
+        "vram_min_gb": 6,
+        "vram_max_gb": 8,
+        "vram_open_from_gb": null,
+        "ram_min_gb": 32,
+        "ram_max_gb": null,
+        "host_kv_key": "local_models.official_combo_kv_default_12",
+        "speculative_key": "local_models.official_combo_spec_tier2",
+        "vision_key": "local_models.official_combo_vision_tier2",
+        "preset_key": "local_models.official_combo_preset_short",
+        "upstream_note_key": null,
+        "quant_options": [
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q4km",
+            "quant": "UD-Q4_K_M",
+            "weights_gib": "22.0",
+            "role_key": "local_models.official_combo_role_balanced"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-gsq-iq3s",
+            "quant": "IQ3_S",
+            "weights_gib": "15.5",
+            "role_key": "local_models.official_combo_role_speed"
+          }
+        ]
+      },
+      {
+        "id": "vram-12-16_ram-32",
+        "tier": 3,
+        "vram_min_gb": 12,
+        "vram_max_gb": 16,
+        "vram_open_from_gb": null,
+        "ram_min_gb": 32,
+        "ram_max_gb": null,
+        "host_kv_key": "local_models.official_combo_kv_default_12",
+        "speculative_key": "local_models.official_combo_spec_tier3",
+        "vision_key": "local_models.official_combo_vision_tier3",
+        "preset_key": "local_models.official_combo_preset_short",
+        "upstream_note_key": "local_models.official_combo_upstream_note_tier3",
+        "quant_options": [
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q4km",
+            "quant": "UD-Q4_K_M",
+            "weights_gib": "22.0",
+            "role_key": "local_models.official_combo_role_main"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q4kxl",
+            "quant": "UD-Q4_K_XL",
+            "weights_gib": null,
+            "role_key": "local_models.official_combo_role_main"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-gsq-iq3s",
+            "quant": "IQ3_S",
+            "weights_gib": "15.5",
+            "role_key": "local_models.official_combo_role_turbo"
+          }
+        ]
+      },
+      {
+        "id": "vram-16-plus_ram-64-plus",
+        "tier": 4,
+        "vram_min_gb": 16,
+        "vram_max_gb": null,
+        "vram_open_from_gb": 24,
+        "ram_min_gb": 64,
+        "ram_max_gb": null,
+        "host_kv_key": "local_models.official_combo_kv_raise_24_32",
+        "speculative_key": "local_models.official_combo_spec_tier4",
+        "vision_key": "local_models.official_combo_vision_tier4",
+        "preset_key": "local_models.official_combo_preset_short",
+        "upstream_note_key": "local_models.official_combo_upstream_note_tier4",
+        "quant_options": [
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q4kxl",
+            "quant": "UD-Q4_K_XL",
+            "weights_gib": null,
+            "role_key": "local_models.official_combo_role_24g"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q5km",
+            "quant": "UD-Q5_K_M",
+            "weights_gib": null,
+            "role_key": "local_models.official_combo_role_24g"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q6k",
+            "quant": "UD-Q6_K",
+            "weights_gib": null,
+            "role_key": "local_models.official_combo_role_24g"
+          },
+          {
+            "builtin_key": "rec-qwen4-35b-a3b-q8",
+            "quant": "Q8_0",
+            "weights_gib": null,
+            "role_key": "local_models.official_combo_role_large_ram"
+          }
+        ]
+      }
+    ]
+  }
 }
