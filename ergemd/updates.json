@@ -1,19 +1,19 @@
 {
-  "version": "0.7.3",
-  "notes": "\n### 修复\n\n- **图片/SVG 预览滚轮缩放不再带动正文滚动**：此前预览里滚轮缩放用 React 合成事件拦截，挡不住原生滚动监听，缩放时正文会跟着滚；现改为原生监听并彻底阻断传播\n\n",
-  "pub_date": "2026-12-08T06:57:03.573Z",
+  "version": "0.8.0",
+  "notes": "\n### 优化\n\n- **大文档打开、滚动、搜索与编辑全面提速**：新增 Rust 文档会话（`DocumentStore`），全文读取、行索引、分页读取、范围替换、搜索与字数统计下沉 Rust；大文档按页解析渲染，QuickEdit 保存不再整篇穿越 IPC；非驻留标签释放会话、切回时按需重开；`read_file` 改为后台阻塞读取并一次返回行数与 mtime\n- **首屏只加载需要的能力**：阅读区、Markdown 渲染栈、KaTeX 公式、代码高亮、Mermaid / PlantUML 图表改为按需分块加载，启动不再解析重型运行时；构建期加入懒加载断言防止回退\n- **搜索更快、更省**：首页命中与总数一次返回，其余命中滚动时按需加载；Rust 侧加速 ASCII 大小写不敏感扫描，大文档搜索防抖收紧；连续深行跳转会取消 / 合并过期请求\n- **大量标题不再拖慢阅读区**：浮动目录改为虚拟列表，只渲染可见条目；一万行文档首帧直接进入虚拟视图，自动档位统一订阅，目录约 1.1 秒就绪，滚动期间不再触发整页重渲染\n- **导出更省内存并加入容量护栏**：导出模式跳过普通块的 `data-raw` 编码副本；HTML / PDF（含灰度）/ DOCX 整篇导出限制为 15,000 行以内，超限时提示并中止，避免大文档导出导致内存暴涨或崩溃\n- **轻量编辑改为原位源码编辑器**：Markdown 内容块、代码块、Mermaid / PlantUML 图表编辑态统一使用带真实文档行号、语法高亮（含 Mermaid / PlantUML 专用着色）、当前行提示与横向滚动的等宽源码编辑器，替代原先的裸文本框与固定浮层样式\n- **阅读态可选显示行号**：设置中新增“显示行号”滑动开关（默认关闭），与“固定目录”统一为点击切换的开关样式；开启后在普通与虚拟阅读模式的块左侧按块起始行显示源码行号，跳过空行；编辑态行号保持常显，导出模式不输出行号\n- **共享编译缓存改为显式启用**：sccache 默认关闭，仅设置 `ERGEMD_USE_SCCACHE=1` 时启用，避免本机偶发编译失败影响开发\n\n### 修复\n\n- **点击浮动目录丝滑跳转到目标章节**：改用唯一滚动控制器，每帧读取实时目标并采用连续减速轨迹与无超调收敛；跳转期间暂缓 Mermaid / PlantUML 渲染，消除末尾卡顿、来回瞄准与硬跳；小文档目录高亮不再慢一拍\n- **一万行文档打开卡顿、目录生成慢、滚动跳回**：修复自动档位与阅读区配置不同步、滚动触发切换渲染模式导致滚动位置归零的问题；虚拟模式移除每帧状态更新，目录按渲染块定位高亮并首帧显示\n- **虚拟列表下图表右键菜单错位**：Mermaid / PlantUML 的“编辑图表”菜单与 SVG 预览改为 portal 到顶层并按视口坐标定位，虚拟行的 `transform` 不再把 `position: fixed` 菜单带到右下方\n- **Markdown 分隔线恢复平滑渐变**：原先 2px 高度的 SVG 透镜路径在光栅化时被压成三段色块；现统一改为 CSS 线性渐变（强调青 → 强调紫），主题切换与导出均保持连续渐变\n- **代码块、链接与图片编辑会真实保存**：代码块编辑不再弹假成功提示，链接与图片编辑不再只改当前会话内存；三者都会替换 Markdown 源码写回文件并刷新渲染，保存失败时保留编辑态/弹窗并给出提示\n- **修复全局重置样式吞掉内边距与编辑态偏小**：移除覆盖 Tailwind utilities 的全域 `*` 重置，工具栏、按钮、输入框与 Toast 的内边距恢复；编辑工具栏提升至 44px、操作按钮 36px，编辑与对话框文字不再低于 12px，未保存状态用琥珀色加粗圆点区分，窄窗自动折叠快捷键提示\n- **链接/图片编辑弹窗统一为主题化对话框**：改为 Portal 挂载到顶层，去掉青色渐变发光按钮与标题样式污染，输入框 38px、关闭按钮 32px、保存/取消按钮 36px，与全站弹窗保持一致\n- **图表编辑态预览不再横向溢出或遮挡**：Mermaid / PlantUML 编辑工具栏与全站编辑态统一，预览限宽并在卡片内独立横向滚动，编辑态隐藏“点击图表放大查看”悬停提示\n\n",
+  "pub_date": "2026-12-23T14:23:02.987Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYXE1UVFrbVcwUzBtbkhzWmNRWXVlaExkOHB2MlJBRnRiN2U4ckRCVU83Vi9rNS9pY0plbFpKRHI0K3VsZTd0QTRIRW5vMlZnZHA0eGxpd1drTDVTaFFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEyOTE2CWZpbGU6RXJnZU1EXzAuNy4zX3g2NC1zZXR1cC5leGUKbUtTaEt3VHppYWFjTitJcGE2cFVBYUhFK2FXOVZMMGdjdWl3Zi9Rbkl3Y2JiNHAxU3lMSWVlWTJjT2hvUk1iYlk5bi9PeCs2RmZqVyszNGNOQzEzQXc9PQo=",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.3/ErgeMD_0.7.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYWtYNE5CZ09mTVNXT3J1UThadzgwRmhrOUxTRVJXY05Ubit3M3cvMGUwMGRLbUo2K3ZMSkhieGVGQzFKYnlkNERFY3NFRXNYVFFYVHBpK1Y5bzlOU0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDM1NjE0CWZpbGU6RXJnZU1EXzAuOC4wX3g2NC1zZXR1cC5leGUKdzlvQUtxSDZqaXM4c1ljQWdyV1BZeVdzNTNVeGc4Wkp3RzF4elRGMkYyQ2dsdWpxZ0drQVhwRDJxWldFaUdHcnFZb2l6aDNJbExybkFNQkhUSjZRQlE9PQo=",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.8.0/ErgeMD_0.8.0_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYWw2Wk9Ec1AwakdaQTRDMTYzRHBVNThCNGxZd3dKb1lBOUZRNWw0d2xTcXd6UFdTRUl6UTBmY2lYcm1yUnQraFhET3U1UDNvUU10ZG9xTWlTazU2T1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEyODg5CWZpbGU6RXJnZU1ELmFwcC50YXIuZ3oKR3NBcFUyYTdsaVFTMnJEeGY1OEhHY2xBVnZVSWs3TUVVZGdEbmNnUTllMFVPTjZKb0FvMTFRNU10Y0ZYSW4xOWEvREdCY0F3TERDd3FkRmorWUtmQ0E9PQo=",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.3/ErgeMD_0.7.3_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYXRPZGF6WE8yY0JhZjR4SGFNV01pelBwc3orYzRGZHdvMU1qY05EYWlzOUFUb1psQXplWjJuVU5yQ0p4NVZlc2FnSloxTVY0QTF5b1pGQjJZNzR3cWdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDM1NzE2CWZpbGU6RXJnZU1ELmFwcC50YXIuZ3oKT2ovMjRzSk5EQ2pGSVk1NlRCSnVhdGs2cktYdzAyaEx1MS9TMnpHcEM0UUg0T29OOGNPWjU0dTdZQlRXQ2U3MEFtbi9Oa0Z1U284bmVaN1hRUzFHQ0E9PQo=",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.8.0/ErgeMD_0.8.0_aarch64.app.tar.gz"
     },
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYW9mQ2RJckJYRjZZeGZlRy9xR2o0Tkdma05WWHhyNGM5NE0ySkxYRDUwdjVQZGdiOHBlUzRBaElYNDUwTDdEckRZV2xQMXRQYmRDV0hyZUVSNUhaeWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEyODc1CWZpbGU6RXJnZU1EXzAuNy4zX2FtZDY0LkFwcEltYWdlCm5SVHFFYzVaNmlkTFlNeVpPOWZUcTRSamcxWE5BcThMdkpCMTJBM1Z4L3M3Mmw4MHpudWM1Nk51TDNmaVlBUi9RSGtrTXBzZTlwZTBZdzk0SVhsN0R3PT0K",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.7.3/ErgeMD_0.7.3_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbVJQcmdxSjJKYWk5RkdvN2dVbmdRN1FZcy9jV2puaEo3VVp1MkxNQzY4LzZ5MWtUaFozdnRoUUlBbUp4NVRpcXhDdGc1eWF2UmRjRUsxM0t5b1N4NElOWWxtV1BqaFFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDM1NTY5CWZpbGU6RXJnZU1EXzAuOC4wX2FtZDY0LkFwcEltYWdlCnlJZnUxZVVwd3dNK3FwTTFsNUJaMllBY0UvNGwyUkVteGpIZEF3VVU5NmpkSXpRYmRYdzQyLzZUcmt0c3lFOHQrNzA5T0ZTYk53ejFuREdJRDFKd0J3PT0K",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/ergemd-v0.8.0/ErgeMD_0.8.0_amd64.AppImage"
     }
   }
 }
