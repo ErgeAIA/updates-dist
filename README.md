@@ -57,6 +57,8 @@
 >
 > （该命令去掉 `.app` 上的 quarantine 扩展属性；此指引由 37chengshan 在真机上验证并提 PR 反馈。）
 
+**引擎与模型（本地推理必需）**：内置引擎只做调度，真正跑起来还要下载引擎本体与模型，二者都在同一个网盘 —— [夸克网盘 · 本地部署（提取码 VEXG）](https://pan.quark.cn/s/4c7d9e017d98?pwd=VEXG)。目录里 `引擎/` 是 NInfer / PolyStrata 运行时（按显卡系列选包），`models/` 是 `.ninfer`（NInfer 用）与 `.gguf`（llama.cpp 用）；**先下引擎再下模型**，模型没有引擎跑不起来。详细步骤见网盘内《下载与启动说明》。
+
 **软件自动更新**：客户端启动时静默检查 `aivault/updates.json`，发现新版本后侧边栏显示更新徽章，一键下载安装并重启。国内网络下 GitHub 不稳时，从上方网盘链接手动下载安装包覆盖安装即可。
 
 - 官网 / 文档：[ergeaia.github.io/aivault-site](https://ergeaia.github.io/aivault-site/) · [使用文档](https://ergeaia.github.io/aivault-site/docs/)
