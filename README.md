@@ -10,7 +10,7 @@
 
 | 产品 | 一句话 | 获取 | 下载 |
 |------|--------|------|--------|
-| [**AI Vault**](#ai-vault) | 本地优先的 AI 创作者工作台：Skill / Prompt / MCP / 工作流 / 模型统一管理，分发到 46+ Agent | [本仓下载](#ai-vault) · [官网 / 文档](https://ergeaia.github.io/aivault-site/) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/updates-dist/total) |
+| [**AI Vault**](#ai-vault) | 本地优先的 AI 创作者工作台：Skill / Prompt / MCP / 工作流 / 模型统一管理，分发到 54+ Agent | [本仓下载](#ai-vault) · [官网 / 文档](https://ergeaia.github.io/aivault-site/) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/updates-dist/total) |
 | [**ErgeMD**](#ergemd) | 专注 Markdown 阅读的桌面应用：极致渲染 + 丝滑阅读 + Mermaid 兼容 | [仓库](https://github.com/ErgeAIA/ErgeMD) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/ErgeMD/total) |
 | [**ErgeHash**](#ergehash) | 跨平台文件哈希校验：本地优先、零上传、批量极速 | [仓库 / 下载](https://github.com/ErgeAIA/ErgeHash) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/ErgeHash/total) |
 | [**Catapult-CN**](#catapult-cn) | llama.cpp 桌面启动器（汉化分支，已停更）→ 继任者 [AI Vault](#ai-vault) | [仓库](https://github.com/ErgeAIA/catapult-cn) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/catapult-cn/total) |
@@ -27,9 +27,9 @@
 **功能要点**
 
 - 本地优先：数据存本机 SQLite，无账号、无云端上传
-- 一键分发：技能主副本 SSOT，symlink 同步到 46+ Agent 配置目录
+- 一键分发：技能主副本 SSOT，symlink 同步到 54+ Agent 配置目录
 - 资产全家桶：技能 / 提示词 / MCP / ComfyUI 工作流 / 模型 / API 供应商 / 规则库
-- 本地推理：内置 llama.cpp 引擎托管，参数手册与显存预设
+- 本地推理：内置 llama.cpp 与 PolyStrata / NInfer / KVMem 多运行时引擎托管，含参数手册、显存预设与模型管理
 - 密钥安全：API Key 以 AES-256-GCM 加密落盘
 - 双语界面：简体中文 / English
 
