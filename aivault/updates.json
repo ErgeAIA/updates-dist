@@ -1,19 +1,19 @@
 {
-  "version": "0.7.11",
-  "notes": "### 变更\n\n- **技能包分析结果可直接导入**：技能包「AI 分析」的报告末尾会给出按工位分好的技能包文件块，面板里可直接复制、存成 .txt，或点「导入为技能包」——确认后按报告内容建包并跳选到新包，本机缺少的技能会先提示；技能太少（不足 8 个）时只给规划建议、不生成文件块。\n- **AI 接口接入设置页，三处内容可 AI 分析**：设置页「外部连接」里把 AI 接口、GitHub 访问、网络与代理归到一处，AI 接口就地填写（Base URL、模型名称、API Key、高级设置），折叠头即状态行；技能包使用指南、引擎页日志分析、本地模型硬件评估弹窗各加「AI 分析」，点一下自动带上对应内容在应用内弹出一份按原提示词框架生成的分析（技能包工位规划 / 引擎日志诊断 / 硬件适配评估），可停止、重试、复制全文并标注「AI 仅供参考」。兼容常见中转网关的流式差异（事件行、多行数据、整段 JSON 回包）；未配置 AI 接口时点「AI 分析」会先提示并给「去设置」直达；原来复制提示词到外部 AI 的用法照旧可用，不配置接口也不受影响。\n- **折叠区块平滑收展**：引擎页等处的折叠区块改为高度过渡（0.4 秒），正文仍保持挂载，日志与订阅状态不丢。\n- **折叠区展开有过程**：启动预检、推荐组合的手风琴不再瞬间弹出/消失，改为高度平滑展开（0.4 秒）并带淡入。\n- **侧栏选中指示条跟手滑动**：切换页面时左侧指示条以弹簧滑到新项，不再是一段固定缓动的平移。\n- **悬浮提示更干净**：提示卡片去掉了左侧品牌色竖线，只留文字，出现时从触发点轻微放大。\n- **展开更从容**：手风琴与卡片的展开时长从 0.35 秒放慢到 0.4 秒。\n- **卡片按下有回弹**：资产卡按下时轻微缩小（0.985），松开回弹，和开关、按钮的按压手感一致。\n- **动画放慢、过渡更完整**：浮层与展开的进场从 0.2–0.25 秒放慢到 0.35 秒、退场同步放慢，右键菜单改用带回弹的弹簧；原来「点开瞬间就到」的观感改为看得见过程。\n- **提示位置固定**：所有轻提示统一出现在右下角，不再因为弹窗打开而跳到顶部中间。\n- **技能页两个按钮点了就转**：点「重新检测」「重新扫描」后图标立即转起来并保证可见时长，避免动作太快让人以为没点上。\n- **下载队列的移除确认修好**：确认框不会再随面板消失，点「删除」能真正执行。\n- **加载与刷新图标会动了**：加载中、刷新中、扫描中的图标改用动画图标（持续旋转），空闲时静止；原来靠 CSS 类转圈的做法全部退场。\n- **开关、单选与多选的交互统一**：三类控件改用同一套动画组件——滑块带轻微回弹、按下时向中间拉伸，圆点弹入、勾号自绘；设置页「技能存放位置」由两张单选题改成一行开关（切换仍会二次确认并先备份）。\n- **移除三处装饰性循环动画**：卡片悬停不再绕边框跑光环、列表行不再有左侧竖条、主操作按钮不再持续呼吸；强调按钮改为悬停扫光 + 按下回弹。",
-  "pub_date": "2026-12-25T16:51:09.835Z",
+  "version": "0.7.12",
+  "notes": "### 新增\n\n- **技能卡片可以设封面了**：卡片视图的卡片放大到原来的两倍（每行仍 4 张），可以给每个技能上传一张封面图——上传后上半截显示封面、下半截显示描述，没上传封面时只显示描述。上传 / 更换 / 移除都有入口，「更换 / 移除」在鼠标移到卡片上时才浮出；建议用横图（16:9 ~ 2:1），上传前会自动压缩。封面只存在本机、不写进技能本身，重装或换 Agent 都不受影响。",
+  "pub_date": "2026-12-27T17:20:54.573Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWdQcXlGZUZFTUEzT0xKVW50UmYxRzNqRUxhd0xqb3k1K21tUWU5YUFJbm9WYXN2RGxSdkgrNTlKVWcrRFdReWZWYi9PS0VNZzZMOE1HTE15dDhwTXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjE3MzE1CWZpbGU6QUkgVmF1bHRfMC43LjExX3g2NC1zZXR1cC5leGUKY3V2QkZ6OG4zWVNVRTVUYndqQ0tPWEZVSzFWSXVyR3dNWWJ2dkNBWVNTYUU4N2dNdHNSaGhEWTI2Yk81dHBUbS9qNXpqUFpwaVZ3M0Q4dFNWenBuQ0E9PQo=",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.11/AI-Vault_0.7.11_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWhaYmRpdjhIcURJd0RWN25CR1pIQmR0OUR1NldETW5qWWhPUW9oSFhOakRua3pyYmIxT09pblR1aWorRU5XK1FMckhoRE1tN0ZPMzV0aDU4dDhNK2djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzkxOTI3CWZpbGU6QUkgVmF1bHRfMC43LjEyX3g2NC1zZXR1cC5leGUKSTcxbG9XWGl3QkpnU1dldGhDaWZlZGZlM3hqcW44b2tNMWpoQm9tcVJIbUpUZzVaT0RJTFRGcHhCRmx3UHJmbkJEVyt4WFhtRXVoSm1Ed1FjVTBxQ0E9PQo=",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXZadGoyQkQ2VXhaS29kakZLb0JWR0M2aFNrTmtEd2JYU2dYbjNXZjFZRTBLWExsczhyNWd5Rnk4eDViZFJaai85Y0U3RXVlWStNOFQ0R0dCaUMrVXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjE2MjY2CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negowNlFES0Jyc3ljM2F3Z3hEaDJWNXlWL0ZLTmpORDlWMjNmdStyWXhRRUZtalgyMUNyS3ZsZEZNN2hWTUV2RytNM29Ta2Exd0xnUXFZRnUzY1dxWGJDQT09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.11/AI-Vault_0.7.11_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWcwZDQ5N21zSTdxZGFxeHdydWlIUHdMZ2p6MHdJemtyNXRWcjk2aGFoRndua1V6Rk9YM0lNSmMvcWI2UGRNNFllc0Z3TUY4anhSNTcrd1hlVnl0S1FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzkwOTA4CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5nego3TWc3NVRyNUlrQnVwL2ZFUHlCb2tuVDU1UFNoeWRVYTRpZjBWSFFJVzRkZVcrelFRUDh4clhFdnc5OC9UNXZBSlVmVnhQRmxFcjF1S3pBRWxMZ0RDZz09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXZaQ1Q2RTUrck9ZZFVNZG00c1l2YXJwQWl2RFNSaUo5QTNXb1hTNU50NiswTzlzTU0xMHdrcm5GUjNxK2lCSDRNSmxPNVRxS04rZVNzZjJZYlprM1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjE2MjI1CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negpNWmRaeFpDWDlnV2syNUI5SzdqZitTSTkxN3dkcllvTmZUVlFCSTkvdGdqanIwWFRsS1ZxWmFJVDVZSlNIamZWSGpaM29UTkgwYWYxK29NVnZYTjVEZz09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.11/AI-Vault_0.7.11_x86_64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWh2SWlVdFRxYytqVDFsNG55ZGtENXJBWXUxQTBOWWZuQ25zajlicXBpZnJaRERJVFBvMEtyWVRJQ3F2YzViUlo2RDJZY1p6RWFGdTdXUjAyR05JTkFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzkwOTI4CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negp0YVQ3bFQxWUNHaXR3ZTdPM1NBRTNWQU5BS1YvUEVGUzdVcExoREFRYkVabmttOXpXMWtUd3VSN3RTcTNtcGpiSDlFTE0yaitqbUdTdm44UUV2TlZCdz09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_x86_64.app.tar.gz"
     }
   }
 }
