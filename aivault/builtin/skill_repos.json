@@ -1,5 +1,5 @@
 {
-  "version": "20260827",
+  "version": "20261230",
   "items": [
     {
       "builtin_key": "repo-anthropics-skills",
@@ -59,6 +59,18 @@
       "builtin_key": "repo-op7418-guizang",
       "owner": "op7418",
       "name": "guizang-social-card-skill",
+      "branch": "main"
+    },
+    {
+      "builtin_key": "repo-heygen-hyperframes",
+      "owner": "heygen-com",
+      "name": "hyperframes",
+      "branch": "main"
+    },
+    {
+      "builtin_key": "repo-ergeaia-skills",
+      "owner": "ErgeAIA",
+      "name": "ErgeAIA-skills",
       "branch": "main"
     }
   ]

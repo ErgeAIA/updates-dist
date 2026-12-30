@@ -1,19 +1,19 @@
 {
-  "version": "0.7.12",
-  "notes": "### 新增\n\n- **技能卡片可以设封面了**：卡片视图的卡片放大到原来的两倍（每行仍 4 张），可以给每个技能上传一张封面图——上传后上半截显示封面、下半截显示描述，没上传封面时只显示描述。上传 / 更换 / 移除都有入口，「更换 / 移除」在鼠标移到卡片上时才浮出；建议用横图（16:9 ~ 2:1），上传前会自动压缩。封面只存在本机、不写进技能本身，重装或换 Agent 都不受影响。",
-  "pub_date": "2026-12-27T17:20:54.573Z",
+  "version": "0.7.13",
+  "notes": "### 新增\n\n- **内置技能仓库多了两个来源**：发现技能的仓库列表新增 `heygen-com/hyperframes` 与 `ErgeAIA/ErgeAIA-skills`，可直接扫描安装其中的技能。\n- **备注里的代码块可以一键复制**：技能详情页备注预览中的每个代码块右上角都有复制图标，点击复制原始代码，成功或失败都有提示。\n- **封面支持悬停查看完整大图**：添加或更换封面时自动生成缩略图，卡片日常显示缩略图以减少加载开销；悬停右上角放大按钮浮出完整封面，等比显示不裁切，空间不足时自动换到另一侧。\n- **从剪贴板安装可识别多技能仓库**：粘贴 `npx skills add owner/repo` 会探索并列出仓库里的全部技能，确认后进入统一安装队列，关闭面板后仍继续；`--skill` 可按技能名或通配符预选，未匹配时明确提示，不再误装仓库根。\n\n### 变更\n\n- **备注编辑按钮不再压字**：技能详情页备注编辑态的保存、清空、取消三个按钮移到编辑区右下方，正文最后几行不再被盖住。\n- **仓库扫描改为按需读取**：扫描只拉取各技能的 `SKILL.md`，不再下载整仓压缩包；精确的单技能 `--skill` 只探测目标技能文件，未命中再回退全仓扫描。\n- **安装只拉取选中的技能**：每个选中的技能只稀疏检出自身目录，不再先下载整仓压缩包；多选按各自目标加入队列。\n- **网格卡片操作按钮改为悬停显示**：收藏与全局启用按钮静止时隐藏，悬停卡片或键盘聚焦时显示在标题之后；批量选择复选框保持常显，列表视图不变。\n- **安装或卸载后自动重新检测**：操作完成后同步刷新技能库、发现页仓库列表与收藏视图，无需手动刷新。\n\n### 修复\n\n- **检查更新时只显示一个「检测中」**：有待更新项时不再同时出现主按钮和重新检测按钮两个「检测中」状态。",
+  "pub_date": "2026-12-30T16:58:39.287Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWhaYmRpdjhIcURJd0RWN25CR1pIQmR0OUR1NldETW5qWWhPUW9oSFhOakRua3pyYmIxT09pblR1aWorRU5XK1FMckhoRE1tN0ZPMzV0aDU4dDhNK2djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzkxOTI3CWZpbGU6QUkgVmF1bHRfMC43LjEyX3g2NC1zZXR1cC5leGUKSTcxbG9XWGl3QkpnU1dldGhDaWZlZGZlM3hqcW44b2tNMWpoQm9tcVJIbUpUZzVaT0RJTFRGcHhCRmx3UHJmbkJEVyt4WFhtRXVoSm1Ed1FjVTBxQ0E9PQo=",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXZBM0hMM1ROaWoyTTRwVnk2ZzJqTWloVWVJOTFnWmxnMzZSVnphTGxyam1ZREg4UU52UUdZRkdsMVM4MG5BS1NPeW12bktiNDBsYVRneTJxcExIUkFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjQ5Nzg4CWZpbGU6QUkgVmF1bHRfMC43LjEzX3g2NC1zZXR1cC5leGUKTkhVbWVuclB4WFBWSWxlVVZLdnJQQ2Vod2hjUitrK2JQMmJnOUtoM0Nld2gzZnlweW5jLzZpUVRtK3dDWXFoVUI5dC9lMjJhRVpwdGdmVFd5UnBDQlE9PQo=",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWcwZDQ5N21zSTdxZGFxeHdydWlIUHdMZ2p6MHdJemtyNXRWcjk2aGFoRndua1V6Rk9YM0lNSmMvcWI2UGRNNFllc0Z3TUY4anhSNTcrd1hlVnl0S1FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzkwOTA4CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5nego3TWc3NVRyNUlrQnVwL2ZFUHlCb2tuVDU1UFNoeWRVYTRpZjBWSFFJVzRkZVcrelFRUDh4clhFdnc5OC9UNXZBSlVmVnhQRmxFcjF1S3pBRWxMZ0RDZz09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUXNjcUpjRVFvejVhMzVJNGpGYjlrdGJndklpNUxzOGltb1lscTlOekg2QWhUTjRjZSswaEdLaXJ3ekNJT0Y4Tlg2cVFXYU0xcUlNM0VHbmM4Umg2NHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjQ5MDA5CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5nego2Q3RPdXpCYjJVSUhlOTJJcmEvelN3amVJcldia2d2ZGtBS1BDTGliTVFKZnU1S2RQUkRTTk95cEpDck41NXFFaGlPc0ZZNG1nMzBMUTdubU9vQm5CZz09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUWh2SWlVdFRxYytqVDFsNG55ZGtENXJBWXUxQTBOWWZuQ25zajlicXBpZnJaRERJVFBvMEtyWVRJQ3F2YzViUlo2RDJZY1p6RWFGdTdXUjAyR05JTkFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzkwOTI4CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negp0YVQ3bFQxWUNHaXR3ZTdPM1NBRTNWQU5BS1YvUEVGUzdVcExoREFRYkVabmttOXpXMWtUd3VSN3RTcTNtcGpiSDlFTE0yaitqbUdTdm44UUV2TlZCdz09Cg==",
-      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_x86_64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRSU8xbTVVT3plUW1DUEVPREtnbllXUjlqSGJKRzlOVWRPbnlOSGtUQTdDMDMwdGxEZjFpaGRxaGlOMXllc3NvdHhtTGZPeEVaNXVsTDhtZ1BCZHNnU3dHNXVPa2lJUmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjQ4OTY1CWZpbGU6QUkgVmF1bHQuYXBwLnRhci5negowTEdaSy9uejAvSFpJck1pV3NJWC9ieWZ5ZmZudERWRWl0M1ZIcDhLK2hiZWVZbHpvTVM3bGJtN2NXRFdIbEF6WFhFYUlyYTNUNVhpVHBmcFgxRHpEZz09Cg==",
+      "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_x86_64.app.tar.gz"
     }
   }
 }
