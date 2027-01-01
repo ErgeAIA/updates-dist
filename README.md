@@ -10,7 +10,7 @@
 
 | 产品 | 一句话 | 获取 | 下载 |
 |------|--------|------|--------|
-| [**AI Vault**](#ai-vault) | 本地优先的 AI 创作者工作台：Skill / Prompt / MCP / 工作流 / 模型统一管理，分发到 54+ Agent | [本仓下载](#ai-vault) · [官网 / 文档](https://ergeaia.github.io/aivault-site/) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/updates-dist/total) |
+| [**AI Vault**](#ai-vault) | 本地优先的 AI 创作者工作台：Skill / Prompt / MCP / 工作流 / 模型统一管理，分发到 54+ Agent | [本仓下载](#ai-vault) · winget · [官网 / 文档](https://ergeaia.github.io/aivault-site/) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/updates-dist/total) |
 | [**ErgeMD**](#ergemd) | 专注 Markdown 阅读的桌面应用：极致渲染 + 丝滑阅读 + Mermaid 兼容 | [仓库](https://github.com/ErgeAIA/ErgeMD) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/ErgeMD/total) |
 | [**ErgeHash**](#ergehash) | 跨平台文件哈希校验：本地优先、零上传、批量极速 | [仓库 / 下载](https://github.com/ErgeAIA/ErgeHash) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/ErgeHash/total) |
 | [**Catapult-CN**](#catapult-cn) | llama.cpp 桌面启动器（汉化分支，已停更）→ 继任者 [AI Vault](#ai-vault) | [仓库](https://github.com/ErgeAIA/catapult-cn) | ![downloads](https://img.shields.io/github/downloads/ErgeAIA/catapult-cn/total) |
@@ -44,6 +44,14 @@
 | macOS Apple Silicon | 首次安装：[AI-Vault_0.7.13_aarch64.dmg](https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_aarch64.dmg) ｜ 自动更新包：[AI-Vault_0.7.13_aarch64.app.tar.gz](https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_aarch64.app.tar.gz) |
 | macOS Intel | 首次安装：[AI-Vault_0.7.13_x86_64.dmg](https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_x86_64.dmg) ｜ 自动更新包：[AI-Vault_0.7.13_x86_64.app.tar.gz](https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.13/AI-Vault_0.7.13_x86_64.app.tar.gz) |
 | 国内网盘 | [夸克网盘（提取码 s9mG）](https://pan.quark.cn/s/a23f244661b4?pwd=s9mG)，与 Releases 同步上传 |
+
+**Windows 也可以用 winget 安装**（需本机已有 winget / App Installer，目前上架的是 Windows x64）：
+
+```powershell
+winget install ErgeAIA.AIVault
+```
+
+升级：`winget upgrade ErgeAIA.AIVault`（或继续用应用内自动更新）。winget 的清单由社区仓库维护，新版本上架通常比 Releases 慢一点；想第一时间用上最新版，仍以上方下载表的安装包为准。
 
 > **macOS 两个文件用途不同**：**`.dmg` 给「人」**——双击挂载后把 AI Vault 拖进 Applications，首次安装选它；**`.app.tar.gz` 给「程序」**——应用内自动更新只认这个格式（下载后解压替换 `/Applications` 里的旧版本），不用手动下载。Windows 的 `setup.exe` 一个文件身兼两职，macOS 拆成两个。
 >

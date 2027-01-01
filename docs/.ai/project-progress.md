@@ -2,7 +2,7 @@
 title: Project Progress
 type: project-progress
 project: updates-dist
-updated: 2026-10-11
+updated: 2027-01-01
 description: >
   项目开发进度实时记录：阶段、分支、代码状态、最近进展。每次会话更新。
   AI 在本文件新增进展或修改当前状态后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
@@ -17,6 +17,11 @@ description: >
 
 ## 当前状态
 
+- **最后更新**：2027-01-01 winget 上架文档沉淀（分支 `ErgeAIA/docs-winget-publish-guide`，待验收合并）
+  - README AI Vault 一节补 winget 安装 `winget install ErgeAIA.AIVault`、升级 `winget upgrade ErgeAIA.AIVault` 说明与社区仓库维护/略滞后提示；产品一览表「获取」列补 winget
+  - 新增 `docs/winget-playbook.md`：《winget 上架实战手册》，模板取自 microsoft/winget-pkgs#515132 合并后的 `manifests/e/ErgeAIA/AIVault/0.7.12/` 四文件原文（2027-01-01 合并，9 天）
+  - 零改动：`updates.json` / `updates-gitee.json`、README 版本号与下载链接字段、其它产品段落、AIVault 仓
+  - 待补：0.7.13 的 winget 更新清单尚未提交；`ErgeMD` / `ErgeHash` 尚未上架
 
 - **最后更新**：2026-09-20 发版 README 版本同步规则强化 + 校对 v0.2.7
   - 线上清单与 README 文字已为 v0.2.7；shields 版本徽章同步 v0.2.7
